@@ -69,7 +69,7 @@
     <p class="big" data-t="tag">Rủ cả nhà, chung Wi-Fi là chơi</p>
     <div class="stores"></div>
     <div class="loot" aria-hidden="true"><img src="img/starfish.png" alt=""><span class="prize" id="prize"><img src="img/chest.png" alt=""></span><img src="img/lobster.png" alt=""></div>
-    <footer class="sand"><a href="privacy.html" data-t="privacy" id="privacy">Chính sách quyền riêng tư</a><a href="mailto:hoanghuynh296@gmail.com" data-t="contact">Liên hệ</a></footer>
+    <footer class="sand"><a href="privacy.html" data-t="privacy" id="privacy">Chính sách quyền riêng tư</a><a href="terms.html" data-t="terms" id="terms">Điều khoản sử dụng</a><a href="mailto:hoanghuynh296@gmail.com" data-t="contact">Liên hệ</a></footer>
   </section>
 </main>
 
@@ -78,8 +78,8 @@
 const STORES = { apple: '', google: '' };
 
 const TEXT = {
-  vi: { name: 'Câu Cá', title: 'Câu Cá: rủ cả nhà, chung Wi-Fi là chơi', tag: 'Rủ cả nhà, chung Wi-Fi là chơi', soon: 'Sắp ra mắt trên', get: 'Tải trên', join: 'Một máy cài app, cả nhà quét mã là chơi', tv: 'Tivi là biển, điện thoại là cần câu', phones: 'Không có tivi? Mỗi người một máy', tug: 'Hai móc một con, kéo!', map: 'Mỗi vùng biển một trò riêng', gods: 'Coi chừng thứ dưới kia', privacy: 'Chính sách quyền riêng tư', contact: 'Liên hệ' },
-  en: { name: 'Hook Line', title: 'Hook Line: same Wi-Fi, whole family on board', tag: 'Same Wi-Fi, whole family on board', soon: 'Coming soon to', get: 'Get it on', join: 'One phone has the app, the rest just scan', tv: 'TV is the sea, phones are the rods', phones: 'No TV? Grab a phone each', tug: 'Two hooks, one fish. Pull!', map: 'Every sea plays differently', gods: 'Mind what lives down there', privacy: 'Privacy policy', contact: 'Contact' },
+  vi: { name: 'Câu Cá', title: 'Câu Cá: rủ cả nhà, chung Wi-Fi là chơi', tag: 'Rủ cả nhà, chung Wi-Fi là chơi', soon: 'Sắp ra mắt trên', get: 'Tải trên', join: 'Một máy cài app, cả nhà quét mã là chơi', tv: 'Tivi là biển, điện thoại là cần câu', phones: 'Không có tivi? Mỗi người một máy', tug: 'Hai móc một con, kéo!', map: 'Mỗi vùng biển một trò riêng', gods: 'Coi chừng thứ dưới kia', privacy: 'Chính sách quyền riêng tư', terms: 'Điều khoản sử dụng', contact: 'Liên hệ' },
+  en: { name: 'Hook Line', title: 'Hook Line: same Wi-Fi, whole family on board', tag: 'Same Wi-Fi, whole family on board', soon: 'Coming soon to', get: 'Get it on', join: 'One phone has the app, the rest just scan', tv: 'TV is the sea, phones are the rods', phones: 'No TV? Grab a phone each', tug: 'Two hooks, one fish. Pull!', map: 'Every sea plays differently', gods: 'Mind what lives down there', privacy: 'Privacy policy', terms: 'Terms of service', contact: 'Contact' },
 };
 const ICON = {
   apple: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18.5h2"/></svg>',
@@ -105,7 +105,7 @@ function show() {
     const body = `${ICON[k]}<span><small>${STORES[k] ? T.get : T.soon}</small>${n}</span>`;
     return STORES[k] ? `<a class="store" href="${STORES[k]}">${body}</a>` : `<span class="store">${body}</span>`;
   }).join('')));
-  $('#privacy').href = `privacy.html#${lang}`;
+  for (const k of ['privacy', 'terms']) $(`#${k}`).href = `${k}.html#${lang}`;
   const other = lang === 'vi' ? 'en' : 'vi';
   $('#lang').textContent = other === 'vi' ? 'Tiếng Việt' : 'English';
   $('#lang').lang = other;
