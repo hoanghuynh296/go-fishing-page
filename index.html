@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Câu Cá: rủ cả nhà, chung Wi-Fi là chơi</title>
+<meta name="description" content="Game câu cá cho cả nhà chơi cùng lúc. Một máy mở phòng, các máy khác quét mã là vào.">
+<meta property="og:title" content="Câu Cá">
+<meta property="og:description" content="Rủ cả nhà, chung Wi-Fi là chơi">
+<meta property="og:image" content="https://hoanghuynh296.github.io/go-fishing-page/img/share.jpg">
+<meta name="theme-color" content="#2487e2">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bar">
+  <span class="pill score" id="score" aria-hidden="true">★ <b>0</b></span>
+  <button class="pill" id="lang" type="button" lang="en">English</button>
+</div>
+
+<header class="sky">
+  <h1><span class="vh" data-t="name">Câu Cá</span><img class="logo" data-img="logo" data-ext="svg" src="img/logo-vi.svg" alt=""></h1>
+  <p class="big" data-t="tag">Rủ cả nhà, chung Wi-Fi là chơi</p>
+  <div class="stores"></div>
+  <div class="fleet" aria-hidden="true">
+    <div class="boat" style="--c:#ff6b3d"><img src="img/captain.svg" alt=""></div>
+    <div class="boat" style="--c:#2f8ff0"><img src="img/pirate.svg" alt=""></div>
+    <div class="boat" style="--c:#ffc531"><img src="img/king.svg" alt=""></div>
+    <div class="boat" style="--c:#3fc46a"><img src="img/sea.svg" alt=""></div>
+  </div>
+  <div class="wave"></div>
+</header>
+
+<main class="sea" id="sea">
+  <div class="line" id="line"></div>
+  <svg class="hook" id="hook" viewBox="0 0 46 64" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path id="hk" d="M30 5V40a12 12 0 0 1-24 0V31l9 8" stroke="#12334a" stroke-width="13"/><path d="M30 5V40a12 12 0 0 1-24 0V31l9 8" stroke="#fff" stroke-width="6"/></g></svg>
+
+  <section class="stop mid">
+    <div class="shot"><video data-clip="whale" muted loop playsinline preload="none" poster="img/whale-vi.jpg"></video></div>
+  </section>
+  <section class="stop l">
+    <h2 class="big" data-t="join">Một máy cài app, cả nhà quét mã là chơi</h2>
+    <div class="shot"><video data-clip="join" muted loop playsinline preload="none" poster="img/join-vi.jpg"></video></div>
+  </section>
+  <section class="stop r">
+    <h2 class="big" data-t="tv">Tivi là biển, điện thoại là cần câu</h2>
+    <div class="shot"><video data-clip="tv" muted loop playsinline preload="none" poster="img/tv-vi.jpg"></video></div>
+  </section>
+  <section class="stop l">
+    <h2 class="big" data-t="phones">Không có tivi? Mỗi người một máy</h2>
+    <div class="shot"><video data-clip="phones" muted loop playsinline preload="none" poster="img/phones-vi.jpg"></video></div>
+  </section>
+  <section class="stop r">
+    <h2 class="big" data-t="tug">Hai móc một con, kéo!</h2>
+    <div class="shot"><video data-clip="tug" muted loop playsinline preload="none" poster="img/tug-vi.jpg"></video></div>
+  </section>
+  <section class="stop l">
+    <h2 class="big" data-t="map">Mỗi vùng biển một trò riêng</h2>
+    <div class="shot"><video data-clip="map" muted loop playsinline preload="none" poster="img/map-vi.jpg"></video></div>
+  </section>
+  <section class="stop mid">
+    <h2 class="big" data-t="gods">Coi chừng thứ dưới kia</h2>
+    <div class="shot"><video data-clip="kraken" muted loop playsinline preload="none" poster="img/kraken-vi.jpg"></video></div>
+    <div class="duo"><div class="shot"><video data-clip="umibozu" muted loop playsinline preload="none" poster="img/umibozu-vi.jpg"></video></div><div class="shot"><video data-clip="boiuna" muted loop playsinline preload="none" poster="img/boiuna-vi.jpg"></video></div></div>
+  </section>
+
+  <section class="floor">
+    <p class="big" data-t="end">Ai là vua câu cá nhà mình?</p>
+    <div class="stores"></div>
+    <div class="loot" aria-hidden="true"><img src="img/starfish.png" alt=""><img src="img/chest.png" alt=""><img src="img/lobster.png" alt=""></div>
+    <footer class="sand"><a href="privacy.html" data-t="privacy" id="privacy">Chính sách quyền riêng tư</a><a href="mailto:hoanghuynh296@gmail.com" data-t="contact">Liên hệ</a></footer>
+  </section>
+</main>
+
+<script>
+// Có link trên chợ thì điền vào đây: nút tự đổi từ "Sắp ra mắt" thành nút tải.
+const STORES = { apple: '', google: '' };
+
+const TEXT = {
+  vi: { name: 'Câu Cá', title: 'Câu Cá: rủ cả nhà, chung Wi-Fi là chơi', tag: 'Rủ cả nhà, chung Wi-Fi là chơi', soon: 'Sắp ra mắt trên', get: 'Tải trên', join: 'Một máy cài app, cả nhà quét mã là chơi', tv: 'Tivi là biển, điện thoại là cần câu', phones: 'Không có tivi? Mỗi người một máy', tug: 'Hai móc một con, kéo!', map: 'Mỗi vùng biển một trò riêng', gods: 'Coi chừng thứ dưới kia', end: 'Ai là vua câu cá nhà mình?', privacy: 'Chính sách quyền riêng tư', contact: 'Liên hệ' },
+  en: { name: 'Hook Line', title: 'Hook Line: same Wi-Fi, whole family on board', tag: 'Same Wi-Fi, whole family on board', soon: 'Coming soon to', get: 'Get it on', join: 'One phone has the app, the rest just scan', tv: 'TV is the sea, phones are the rods', phones: 'No TV? Grab a phone each', tug: 'Two hooks, one fish. Pull!', map: 'Every sea plays differently', gods: 'Mind what lives down there', end: 'Who rules the family boat?', privacy: 'Privacy policy', contact: 'Contact' },
+};
+const ICON = {
+  apple: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18.5h2"/></svg>',
+  google: '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l13 8-13 8z"/></svg>',
+};
+const $ = (s) => document.querySelector(s), all = (s) => document.querySelectorAll(s);
+const store = { get: () => { try { return localStorage.lang; } catch { return ''; } }, set: (v) => { try { localStorage.lang = v; } catch {} } };
+const asked = new URLSearchParams(location.search).get('lang');
+let lang = [asked, store.get(), navigator.language.slice(0, 2)].find((l) => l in TEXT) ?? 'en';
+
+function show() {
+  const T = TEXT[lang];
+  document.documentElement.lang = lang;
+  document.title = T.title;
+  all('[data-t]').forEach((e) => (e.textContent = T[e.dataset.t]));
+  all('[data-img]').forEach((e) => { const src = `img/${e.dataset.img}-${lang}.${e.dataset.ext ?? 'jpg'}`; if (e.getAttribute('src') !== src) e.src = src; });
+  all('[data-clip]').forEach((v) => {
+    const at = `img/${v.dataset.clip}-${lang}`;
+    if (v.poster.endsWith(`${at}.jpg`) && v.dataset.src) return;
+    v.poster = `${at}.jpg`; v.dataset.src = `${at}.mp4`; v.removeAttribute('src');
+  });
+  all('.stores').forEach((box) => (box.innerHTML = [['apple', 'App Store'], ['google', 'Google Play']].map(([k, n]) => {
+    const body = `${ICON[k]}<span><small>${STORES[k] ? T.get : T.soon}</small>${n}</span>`;
+    return STORES[k] ? `<a class="store" href="${STORES[k]}">${body}</a>` : `<span class="store">${body}</span>`;
+  }).join('')));
+  $('#privacy').href = `privacy.html#${lang}`;
+  const other = lang === 'vi' ? 'en' : 'vi';
+  $('#lang').textContent = other === 'vi' ? 'Tiếng Việt' : 'English';
+  $('#lang').lang = other;
+}
+$('#lang').onclick = () => { lang = lang === 'vi' ? 'en' : 'vi'; store.set(lang); show(); all('[data-clip]').forEach(play); };
+show();
+
+// thuyền: cùng dáng thuyền vẽ trong game
+all('.boat').forEach((b) => b.insertAdjacentHTML('beforeend', '<svg viewBox="-50 -18 100 30"><path d="M-48-16H48Q42 8 28 10H-28Q-42 8-48-16Z" fill="var(--c)" stroke="#12334a" stroke-width="4" stroke-linejoin="round"/><path d="M-45-12H45" stroke="#fff" stroke-width="4"/></svg>'));
+
+// cảnh quay chỉ tải khi sắp tới, chỉ chạy khi đang nhìn thấy
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function play(v) {
+  if (v.near && !v.getAttribute('src')) v.src = v.dataset.src;
+  if (still) { v.controls = true; return; }
+  if (v.seen) v.play().catch((e) => { if (e.name === 'NotAllowedError') v.controls = true; });
+  else v.pause();
+}
+const near = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.near = true; play(e.target); } }), { rootMargin: '700px' });
+const seen = new IntersectionObserver((es) => es.forEach((e) => { e.target.seen = e.isIntersecting; play(e.target); }), { threshold: 0.15 });
+all('[data-clip]').forEach((v) => { near.observe(v); seen.observe(v); });
+
+// lưỡi câu xuống theo tay cuộn
+const sea = $('#sea'), line = $('#line'), hook = $('#hook'), chest = $('.loot img:nth-child(2)');
+let depth = 0, queued = false;
+function drop() {
+  queued = false;
+  const box = sea.getBoundingClientRect();
+  depth = Math.max(40, Math.min(innerHeight * 0.62 - box.top, chest.getBoundingClientRect().top - box.top - 10));
+  line.style.transform = `scaleY(${depth / 100})`;
+  hook.style.transform = `translateY(${depth - 6}px)`;
+}
+const ask = () => { if (!queued) { queued = true; requestAnimationFrame(drop); } };
+addEventListener('scroll', ask, { passive: true });
+addEventListener('resize', ask);
+drop();
+
+// cá: [loài, sâu bao nhiêu phần, cỡ, giây bơi hết màn, điểm]; càng sâu càng hiếm
+const FISH = [['sardine', 0.015, 74, 17, 10], ['sardine', 0.045, 60, 14, 10], ['puffer', 0.145, 92, 24, 20], ['tuna', 0.2, 124, 19, 40], ['squid', 0.3, 104, 22, 30], ['turtle', 0.36, 140, 31, 60], ['shark', 0.455, 190, 20, 100], ['octopus', 0.53, 128, 34, 50], ['tuna', 0.6, 118, 18, 40], ['marlin', 0.69, 210, 15, 120], ['squid', 0.79, 100, 24, 30], ['turtle', 0.85, 124, 33, 60]];
+let score = 0;
+for (const [i, [kind, y, w, d, pts]] of FISH.entries()) {
+  const f = document.createElement('button');
+  f.type = 'button'; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true');
+  // mực trong game quay đầu sang trái, các loài khác sang phải
+  f.className = 'fish' + ((i % 2 === 1) ? ' back' : '');
+  f.style.cssText = `top:${y * 100}%;--w:clamp(${w * 0.62}px,${w / 11}vw,${w}px);--d:${d}s;--s:${-d * ((i * 0.37) % 1)}s`;
+  f.innerHTML = `<img src="img/${kind}.png" alt="" loading="lazy"${(kind === 'squid') ? ' style="scale:-1 1"' : ''}>`;
+  f.onclick = () => reel(f, pts);
+  sea.append(f);
+}
+function reel(f, pts) {
+  if (f.dataset.caught) return;
+  f.dataset.caught = 1;
+  const a = f.getBoundingClientRect(), s = sea.getBoundingClientRect(), x = a.left + a.width / 2, y = a.top + a.height / 2 - s.top;
+  const plus = document.createElement('div');
+  plus.className = 'plus big'; plus.textContent = `+${pts}`; plus.style.cssText = `left:${x}px;top:${y - 30}px`;
+  sea.append(plus);
+  setTimeout(() => plus.remove(), 950);
+  score += pts;
+  const p = $('#score'); p.querySelector('b').textContent = score; p.classList.add('on'); p.classList.remove('hit'); void p.offsetWidth; p.classList.add('hit');
+  // bị kéo thẳng lên mặt nước, lát sau lại có con khác bơi ra
+  const from = `translate(${a.left - s.left}px, 0)`;
+  const up = f.animate([{ transform: from }, { transform: `translate(${s.width / 2 - a.width / 2}px, ${-Math.min(y + 200, innerHeight)}px) rotate(-90deg)` }], { duration: still ? 1 : 750, easing: 'cubic-bezier(.5,-.3,.8,.6)', fill: 'forwards' });
+  up.onfinish = () => { f.style.visibility = 'hidden'; setTimeout(() => { up.cancel(); f.style.visibility = ''; delete f.dataset.caught; }, 5000); };
+}
+</script>
+</body>
+</html>
