@@ -68,7 +68,7 @@
   <section class="floor">
     <p class="big" data-t="tag">Rủ cả nhà, chung Wi-Fi là chơi</p>
     <div class="stores"></div>
-    <div class="loot" aria-hidden="true"><img src="img/starfish.png" alt=""><img src="img/chest.png" alt=""><img src="img/lobster.png" alt=""></div>
+    <div class="loot" aria-hidden="true"><img src="img/starfish.png" alt=""><span class="prize" id="prize"><img src="img/chest.png" alt=""></span><img src="img/lobster.png" alt=""></div>
     <footer class="sand"><a href="privacy.html" data-t="privacy" id="privacy">Chính sách quyền riêng tư</a><a href="mailto:hoanghuynh296@gmail.com" data-t="contact">Liên hệ</a></footer>
   </section>
 </main>
@@ -129,19 +129,73 @@ const seen = new IntersectionObserver((es) => es.forEach((e) => { e.target.seen 
 all('[data-clip]').forEach((v) => { near.observe(v); seen.observe(v); });
 
 // lưỡi câu xuống theo tay cuộn
-const sea = $('#sea'), line = $('#line'), hook = $('#hook'), chest = $('.loot img:nth-child(2)');
-let depth = 0, queued = false;
+const sea = $('#sea'), line = $('#line'), hook = $('#hook'), prize = $('#prize'), chest = $('#prize img');
+let depth = 0, lift = 0, queued = false;
+const rope = () => { line.style.transform = `scaleY(${(depth - lift) / 100})`; hook.style.transform = `translateY(${depth - lift - 6}px)`; };
 function drop() {
   queued = false;
   const box = sea.getBoundingClientRect();
-  depth = Math.max(40, Math.min(innerHeight * 0.62 - box.top, chest.getBoundingClientRect().top - box.top - 10));
-  line.style.transform = `scaleY(${depth / 100})`;
-  hook.style.transform = `translateY(${depth - 6}px)`;
+  const p = prize.getBoundingClientRect(), left = document.documentElement.scrollHeight - innerHeight - scrollY;
+  // chạm đáy trang là móc xuống tận rương; cuộn lên một đoạn thì rương tuột ra
+  if (left < 6) bite(); else if (left > 90) slip();
+  const bed = p.top + p.height * 0.42 - box.top - 18 + p.width * 0.2;
+  depth = caught ? bed : Math.max(40, Math.min(innerHeight * 0.62 - box.top, bed - 90));
+  rope();
+}
+
+// ---------- móc dính rương: giằng co, bật khỏi cát, đung đưa dưới móc và rơi vàng ----------
+let caught = 0, paid = false, coinAt = 0;
+function bite() {
+  if (caught) return;
+  caught = performance.now(); coinAt = 0;
+  prize.classList.add('on');
+  requestAnimationFrame(haul);
+}
+function slip() {
+  if (!caught) return;
+  caught = 0; lift = 0;
+  prize.classList.remove('on', 'up');
+  chest.style.transform = '';
+}
+function haul(now) {
+  if (!caught) return;
+  const t = still ? 9 : (now - caught) / 1000, high = Math.min(110, prize.offsetHeight * 0.5);
+  let turn;
+  if (t < 0.9) { // mắc trong cát: giật từng nhịp, mỗi lúc một mạnh
+    const k = t / 0.9;
+    lift = Math.abs(Math.sin(t * 14)) * 12 * k; turn = Math.sin(t * 28) * 5 * k;
+  } else { // bật lên quá tay rồi chùng xuống
+    const k = t - 0.9;
+    lift = high * (1 - Math.exp(-5 * k) * Math.cos(9 * k)) + (still ? 0 : Math.sin(k * 1.9) * 5);
+    turn = still ? 0 : Math.sin(k * 2.3) * (4 + 10 * Math.exp(-1.6 * k));
+    if (!prize.classList.contains('up')) {
+      prize.classList.add('up');
+      if (!still) coins(16);
+      if (!paid) { paid = true; const b = prize.getBoundingClientRect(); gain(250, b.left + b.width / 2, b.top - sea.getBoundingClientRect().top - 30); }
+      coinAt = t + 1;
+    }
+    if (!still && t > coinAt) { coins(1); coinAt = t + 0.45; }
+  }
+  chest.style.transform = `translateY(calc(42% - ${lift}px)) rotate(${turn}deg)`;
+  rope();
+  if (!still) requestAnimationFrame(haul);
+}
+function coins(n) {
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement('i'), far = (Math.random() - 0.5) * (n > 1 ? 420 : 130), up = n > 1 ? 90 + Math.random() * 130 : 24, down = prize.offsetHeight * 0.55;
+    c.className = 'coin';
+    prize.append(c);
+    c.animate([
+      { transform: 'translate(0,0) scale(.5)', easing: 'cubic-bezier(.2,.7,.4,1)' },
+      { transform: `translate(${far * 0.5}px,${-up}px) rotateY(360deg)`, easing: 'cubic-bezier(.6,0,.9,.5)', offset: 0.4 },
+      { transform: `translate(${far}px,${down}px) rotateY(900deg)`, opacity: 1, offset: 0.92 },
+      { transform: `translate(${far}px,${down}px) rotateY(900deg)`, opacity: 0 },
+    ], { duration: 1100 + Math.random() * 500 }).onfinish = () => c.remove();
+  }
 }
 const ask = () => { if (!queued) { queued = true; requestAnimationFrame(drop); } };
 addEventListener('scroll', ask, { passive: true });
 addEventListener('resize', ask);
-drop();
 
 // cá: [loài, sâu bao nhiêu phần, cỡ, giây bơi hết màn, điểm]; càng sâu càng hiếm
 const FISH = [['sardine', 0.015, 74, 17, 10], ['sardine', 0.045, 60, 14, 10], ['puffer', 0.145, 92, 24, 20], ['tuna', 0.2, 124, 19, 40], ['squid', 0.3, 104, 22, 30], ['turtle', 0.36, 140, 31, 60], ['shark', 0.455, 190, 20, 100], ['octopus', 0.53, 128, 34, 50], ['tuna', 0.6, 118, 18, 40], ['marlin', 0.69, 210, 15, 120], ['squid', 0.79, 100, 24, 30], ['turtle', 0.85, 124, 33, 60]];
@@ -156,21 +210,25 @@ for (const [i, [kind, y, w, d, pts]] of FISH.entries()) {
   f.onclick = () => reel(f, pts);
   sea.append(f);
 }
-function reel(f, pts) {
-  if (f.dataset.caught) return;
-  f.dataset.caught = 1;
-  const a = f.getBoundingClientRect(), s = sea.getBoundingClientRect(), x = a.left + a.width / 2, y = a.top + a.height / 2 - s.top;
+function gain(pts, x, y) {
   const plus = document.createElement('div');
-  plus.className = 'plus big'; plus.textContent = `+${pts}`; plus.style.cssText = `left:${x}px;top:${y - 30}px`;
+  plus.className = 'plus big'; plus.textContent = `+${pts}`; plus.style.cssText = `left:${x}px;top:${y}px`;
   sea.append(plus);
   setTimeout(() => plus.remove(), 950);
   score += pts;
   const p = $('#score'); p.querySelector('b').textContent = score; p.classList.add('on'); p.classList.remove('hit'); void p.offsetWidth; p.classList.add('hit');
+}
+function reel(f, pts) {
+  if (f.dataset.caught) return;
+  f.dataset.caught = 1;
+  const a = f.getBoundingClientRect(), s = sea.getBoundingClientRect(), x = a.left + a.width / 2, y = a.top + a.height / 2 - s.top;
+  gain(pts, x, y - 30);
   // bị kéo thẳng lên mặt nước, lát sau lại có con khác bơi ra
   const from = `translate(${a.left - s.left}px, 0)`;
   const up = f.animate([{ transform: from }, { transform: `translate(${s.width / 2 - a.width / 2}px, ${-Math.min(y + 200, innerHeight)}px) rotate(-90deg)` }], { duration: still ? 1 : 750, easing: 'cubic-bezier(.5,-.3,.8,.6)', fill: 'forwards' });
   up.onfinish = () => { f.style.visibility = 'hidden'; setTimeout(() => { up.cancel(); f.style.visibility = ''; delete f.dataset.caught; }, 5000); };
 }
+drop();
 </script>
 </body>
 </html>
